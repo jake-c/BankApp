@@ -30,7 +30,7 @@ async function updateAccountById(accountId, updates) {
         accountId,
         updates,
         {
-            new: true,
+            returnDocument: "after",
             runValidators: true
         }
     );

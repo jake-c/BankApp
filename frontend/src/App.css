@@ -1,0 +1,246 @@
+/* Root application container */
+
+#root {
+    min-height: 100vh;
+}
+
+
+/* Shared page layout */
+
+.page {
+    width: min(900px, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+
+/* Landing page */
+
+.page-center {
+    min-height: calc(100vh - 4rem);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.page-center h1 {
+    margin-bottom: 1rem;
+
+    color: #172033;
+    font-size: 2.5rem;
+    line-height: 1.2;
+}
+
+.landing-description {
+    max-width: 500px;
+    margin: 0;
+
+    color: #5f6b7a;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+
+/* Button layout */
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+
+    margin-top: 2rem;
+}
+
+
+/* Shared button styling */
+
+.primary-button,
+.secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0.75rem 1.3rem;
+
+    border-radius: 8px;
+
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.1s ease;
+}
+
+.primary-button {
+    border: 1px solid #2563eb;
+
+    background-color: #2563eb;
+    color: white;
+}
+
+.primary-button:hover {
+    border-color: #1d4ed8;
+    background-color: #1d4ed8;
+}
+
+.secondary-button {
+    border: 1px solid #cbd5e1;
+
+    background-color: white;
+    color: #172033;
+}
+
+.secondary-button:hover {
+    border-color: #94a3b8;
+    background-color: #f8fafc;
+}
+
+.primary-button:active,
+.secondary-button:active {
+    transform: translateY(1px);
+}
+
+
+/* Shared form page */
+
+.account-form {
+    max-width: 500px;
+    margin: 4rem auto 0;
+    padding: 2rem;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    background-color: white;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.account-form h1 {
+    margin: 0 0 0.75rem;
+
+    color: #172033;
+    font-size: 2rem;
+}
+
+.account-form > p {
+    margin: 0 0 1.5rem;
+
+    color: #5f6b7a;
+    line-height: 1.5;
+}
+
+
+/* Form elements */
+
+.form-group {
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+
+    background-color: white;
+    color: #172033;
+
+    font-size: 1rem;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #94a3b8;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #2563eb;
+    outline: 2px solid rgba(37, 99, 235, 0.2);
+}
+
+
+/* Future API messages */
+
+.error-message {
+    margin-top: 1rem;
+    color: #b91c1c;
+}
+
+.success-message {
+    margin-top: 1rem;
+    color: #15803d;
+}
+
+
+/* Small screens */
+
+@media (max-width: 600px) {
+    .page {
+        width: min(100% - 1.25rem, 900px);
+        padding: 1rem 0;
+    }
+
+    .page-center h1 {
+        font-size: 2rem;
+    }
+
+    .button-group {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .button-group .primary-button,
+    .button-group .secondary-button {
+        width: 100%;
+    }
+
+    .account-form {
+        margin-top: 2rem;
+        padding: 1.5rem;
+    }
+
+    .account-form h1 {
+        font-size: 1.75rem;
+    }
+}
+
+
+
+
+.transaction-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.transaction-item {
+    padding: 1rem;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+
+    background-color: #f8fafc;
+}
+
+.transaction-item p {
+    margin: 0.35rem 0;
+}

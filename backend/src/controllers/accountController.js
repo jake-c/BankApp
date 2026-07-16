@@ -9,6 +9,35 @@
  */
 
 const accountService = require("../services/accountService");
+const mongoose = require("mongoose");
+
+async function getAccountById(req, res) {
+    try {
+        const { id } = req.params;
+
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({
+                message: "Invalid account ID format"
+            });
+        }
+
+        const account = await accountService.getAccountById(id);
+
+        if (!account) {
+            return res.status(404).json({
+                message: "Account not found"
+            });
+        }
+
+        return res.status(200).json(account);
+    } catch (error) {
+        console.error(error);
+
+        return res.status(500).json({
+            message: "Failed to retrieve account"
+        });
+    }
+}
 
 function sendError(res, error) {
     return res.status(error.statusCode || 500).json({
@@ -35,12 +64,32 @@ async function getAllAccounts(req, res) {
     }
 }
 
+
 async function getAccountById(req, res) {
     try {
-        const account = await accountService.getAccountById(req.params.id);
+        const { id } = req.params;
+
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({
+                message: "Invalid account ID format"
+            });
+        }
+
+        const account = await accountService.getAccountById(id);
+
+        if (!account) {
+            return res.status(404).json({
+                message: "Account not found"
+            });
+        }
+
         return res.status(200).json(account);
     } catch (error) {
-        return sendError(res, error);
+        console.error(error);
+
+        return res.status(500).json({
+            message: "Failed to retrieve account"
+        });
     }
 }
 
